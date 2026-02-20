@@ -2,8 +2,9 @@
   "name": "repotovideo",
   "private": true,
   "scripts": {
-    "install:all": "pip install -r apps/api/requirements.txt && cd apps/video && npm install && cd ../.. && cd apps/web && npm install",
+    "install:all": "uv sync && cd apps/video && npm install && cd ../.. && cd apps/web && npm install",
     "dev:web": "cd apps/web && npm run dev",
-    "generate": "python3 generate.py"
+    "generate": "uv run generate.py",
+    "server": "uv run apps/api/server.py"
   }
 }

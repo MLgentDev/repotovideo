@@ -14,10 +14,10 @@ npm run install:all
 
 # CLI usage
 export GEMINI_API_KEY="your-key"
-python generate.py https://github.com/user/repo --music hype --voice Puck
+uv run generate.py https://github.com/user/repo --music hype --voice Puck
 
 # Web UI
-cd apps/api && python3 server.py          # FastAPI on :8000
+uv run apps/api/server.py                # FastAPI on :8000
 npm run dev:web                           # Next.js on :3000
 
 # Remotion Studio (live preview)
@@ -51,4 +51,4 @@ No test suite or linter is configured.
 - Background music lives in `apps/video/public/music/` (4 bundled MP3s)
 - Generated audio goes to `apps/video/public/audio_viral/` (gitignored)
 - Output videos go to `apps/video/out/`
-- Python deps in `apps/api/requirements.txt`, no pyproject.toml
+- Python deps managed via `pyproject.toml` at repo root (use `uv sync` / `uv run`)

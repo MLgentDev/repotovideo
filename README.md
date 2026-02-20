@@ -39,7 +39,7 @@ Here's a viral video generated for [awesome-llm-apps](https://github.com/Shubham
 
 ### Prerequisites
 
-- **Python 3.10+**
+- **[uv](https://docs.astral.sh/uv/):** `curl -LsSf https://astral.sh/uv/install.sh | sh`
 - **Node.js 18+**
 - **FFmpeg:** `brew install ffmpeg` on macOS or `apt install ffmpeg` on Ubuntu
 - **Gemini API key:** Get your API from [Vertex AI Studio](https://vertexai.google.com) or [Google AI Studio](https://aistudio.google.com). 
@@ -63,7 +63,7 @@ This installs Python dependencies, the video renderer, and the web frontend in o
 ### Generate a Video (CLI)
 
 ```bash
-python generate.py https://github.com/user/cool-repo
+uv run generate.py https://github.com/user/cool-repo
 ```
 
 This will analyze the repo, generate a voiceover, and render a 1080p video to `apps/video/out/viral-<repo-name>.mp4`.
@@ -71,7 +71,7 @@ This will analyze the repo, generate a voiceover, and render a 1080p video to `a
 You can customize the output with flags:
 
 ```bash
-python generate.py https://github.com/user/repo --music hype --voice Puck
+uv run generate.py https://github.com/user/repo --music hype --voice Puck
 ```
 
 **Music moods:** `tech` (default), `hype`, `chill`, `upbeat`
@@ -81,8 +81,7 @@ python generate.py https://github.com/user/repo --music hype --voice Puck
 
 ```bash
 # Terminal 1 — Start the API server (from project root)
-cd apps/api
-python3 server.py
+uv run apps/api/server.py
 
 # Terminal 2 — Start the web frontend (from project root)
 npm run dev:web
@@ -131,7 +130,6 @@ repotovideo/
 ├── apps/
 │   ├── api/                     # Python FastAPI backend
 │   │   ├── server.py               # API server (port 8000)
-│   │   ├── requirements.txt
 │   │   └── pipeline/
 │   │       ├── viral_analyzer.py    # Gemini 3.1 Pro repo analysis + URL context
 │   │       ├── viral_tts.py         # Gemini 2.5 Pro TTS voiceover
